@@ -22,12 +22,9 @@ Open browser at localhost:3000
 > Notes:
 > - Look at pages/index.vue
 >     - Make a change and see it appear on the browser.
->     - Notice the 3 sections to the page:
->          template = HTML  (or PUG)
->          script = Javascript  
->          style = CSS (or SCSS)
+>     - Notice the 3 sections to the page -  `&lt;template&gt;` contains html, &lt;script&gt; contains Javascript, and &lt;style&gt; contains CSS.
 > - Look at components/AppLogo.vue
->     - Contains sections, similar to index.vue, but missing script. Some parts are optional
+>     - Contains sections, similar to index.vue, but missing &lt;script&gt; (he &lt;script&gt; and &lt;style&gt; sections are optional).
 >     - Notice that index.vue:
 >         - imports AppLogo.vue
 >         - registers it as a component
@@ -59,10 +56,13 @@ Check the page still works.
 > Note:
 > - uses indentation to indicate nesting, which removes the need for closing tags.
 > - uses CSS-like syntax for tags definitions:
->    h1.title#heading Hello > is equivalent to `<h1 class=“title” id=“heading”>Hello</h1>`
-> - Everything is assumed a tag unless prfixed with ‘|’
-
-Details about ‘pug’ (previously called ‘jade’) at [https://pugjs.org](https://pugjs.org/api/getting-started.html).
+>     `h1.title#heading Hello `
+>   is equivalent to
+>     `&lt;h1 class=“title” id=“heading”&gt;Hello&lt;/h1&gt;`
+> - Everything is assumed a tag unless prfixed with ‘|’.
+> - Indentation must correctly reflect the nesting of the html elements.
+> 
+> Details about ‘pug’ (previously called ‘jade’) can be found at [https://pugjs.org](https://pugjs.org/api/getting-started.html).
 
 
 
@@ -94,20 +94,20 @@ Modify `pages/index.vue`:
 
 - Do alignment using Bulma classes. Modify the template to match this
 
-        <template lang="pug">
-          div
-            section.container.has-text-centered
-              br
-              br
-              app-logo
-        
-            section.container.has-text-centered
-              br
-              h1.title.is-1
-                | z58b
-              h2.subtitle.is-4
-                | Nuxt.js project
-        </template>
+    <template lang="pug">
+      div
+        section.container.has-text-centered
+          br
+          br
+          app-logo
+    
+        section.container.has-text-centered
+          br
+          h1.title.is-1
+            | z58b
+          h2.subtitle.is-4
+            | Nuxt.js project
+    </template>
 
 
 Restart the server and see how this looks in the browser.
@@ -128,17 +128,17 @@ Restart the server and see how this looks in the browser.
 
 Add the following below the box code from above (with the same indent):
 
+    br
+    b-collapse(:open="false")
+      button.button.is-primary(slot="trigger") Click me!
       br
-      b-collapse(:open="false")
-        button.button.is-primary(slot="trigger") Click me!
-        br
-        .notification
-          .content
-            h3.subtitle.is-4 Blurb
-            p
-              | Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-              | Nulla accumsan, metus ultrices eleifend gravida, nulla nunceu lectus.
-              | Ut vulputate semper dui. Fusce erat odio, sollicitudin vel.
+      .notification
+        .content
+          h3.subtitle.is-4 Blurb
+          p
+            | Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            | Nulla accumsan, metus ultrices eleifend gravida, nulla nunceu lectus.
+            | Ut vulputate semper dui. Fusce erat odio, sollicitudin vel.
 
 > Note that the button defined here is NOT the same as the default buttons that came
 > with the generated project. The button—green and button—grey came from
@@ -150,14 +150,14 @@ Add the following below the box code from above (with the same indent):
 
     npm install @nuxtjs/font-awesome --save
 
-In nuxt.config.js add:
+In `nuxt.config.js` add:
 
     modules: [
       ['nuxt-buefy'],
       '@nuxtjs/font-awesome',
     ],
 
-In pages/index.vue:
+In `pages/index.vue`:
 
     .box
       i.fa.fa-user
@@ -173,7 +173,7 @@ Restart the server and see how it looks.
 
 - Copy `/assets/images/*`  from **new-nuxt-project.zip** into your project
 
-- Add components/PublicHeader.vue
+- Add `components/PublicHeader.vue`:
 
       <template lang="pug">
          // styles defined in assets/scss/main.cscc
@@ -245,8 +245,7 @@ Restart the server and see how it looks.
 
 
 
--  Add components/PublicFooter.vue
-
+-  Add `components/PublicFooter.vue`:
     
        <template lang="pug">
           // styles defined in assets/scss/main.cscc
@@ -255,34 +254,36 @@ Restart the server and see how it looks.
         </template>
 
 
-- Add assets/scss/main.scss   This contains styles that will be applied across the website.
+- Add `assets/scss/main.scss   `:
+
+This contains styles that will be applied across the website.
     
-        // Positioning of the footer
-        $my-header-height: 52;
-        $my-footer-height: 42;
-        
-        .above-my-footer {
-          display: block;
-          top: 0px;
-          min-height: calc(100vh - #{$my-footer-height}px);
-          padding-top: #{$my-header-height}px;
-        }
-        .my-footer {
-          height: $my-footer-height;
-          padding-top: 8px;
-          padding-bottom: 10px;
-          border-top: solid 1px #e0e0e0;
-          border-bottom: solid 1px #e0e0e0;
-        }
+    // Positioning of the footer
+    $my-header-height: 52;
+    $my-footer-height: 42;
+    
+    .above-my-footer {
+      display: block;
+      top: 0px;
+      min-height: calc(100vh - #{$my-footer-height}px);
+      padding-top: #{$my-header-height}px;
+    }
+    .my-footer {
+      height: $my-footer-height;
+      padding-top: 8px;
+      padding-bottom: 10px;
+      border-top: solid 1px #e0e0e0;
+      border-bottom: solid 1px #e0e0e0;
+    }
 
-- Load the styles globally, by adding it to nuxt.config.js
+- Load the styles globally, by adding it to `nuxt.config.js`:
 
-        module.exports = {
-          …
-          css: [
-              { src: '@/assets/scss/main.scss', lang: 'sass' }
-          ],
-        }
+    module.exports = {
+      …
+      css: [
+          { src: '@/assets/scss/main.scss', lang: 'sass' }
+      ],
+    }
 
 
 #### Update `layouts/default.vue`:
@@ -292,92 +293,92 @@ Restart the server and see how it looks.
 - use header and footer on the page
 - use the .above-my-footer and .my-footer classes to position the footer
 
-        <template lang="pug">
-          div
-            .above-my-footer
-              public-header
-              nuxt
-          
-            public-footer.my-footer
-        </template>
-        
-        <script>
-        import PublicHeader from '@/components/PublicHeader.vue'
-        import PublicFooter from '@/components/PublicFooter.vue'
-        
-        export default {
-          name: 'settings',
-          components: {
-            PublicHeader,
-            PublicFooter
-          },
-        }
-        </script>
-        
-        <style>
-        html {
-          font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-          font-size: 16px;
-          word-spacing: 1px;
-          -ms-text-size-adjust: 100%;
-          -webkit-text-size-adjust: 100%;
-          -moz-osx-font-smoothing: grayscale;
-          -webkit-font-smoothing: antialiased;
-          box-sizing: border-box;
-        }
-        
-        *, *:before, *:after {
-          box-sizing: border-box;
-          margin: 0;
-        }
-        </style>
+    <template lang="pug">
+      div
+        .above-my-footer
+          public-header
+          nuxt
+      
+        public-footer.my-footer
+    </template>
+    
+    <script>
+    import PublicHeader from '@/components/PublicHeader.vue'
+    import PublicFooter from '@/components/PublicFooter.vue'
+    
+    export default {
+      name: 'settings',
+      components: {
+        PublicHeader,
+        PublicFooter
+      },
+    }
+    </script>
+    
+    <style>
+    html {
+      font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      word-spacing: 1px;
+      -ms-text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-font-smoothing: antialiased;
+      box-sizing: border-box;
+    }
+    
+    *, *:before, *:after {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    </style>
 
 The page should now have a header and footer.
 
 
-#### Add a couple of pages
+#### Add a Couple of Pages
 
-- pages/publicPage.vue
+- Add `pages/publicPage.vue`:
 
-        <template lang="pug">
-          section.container
-            br
-            br
-            h1.title Public Page
-            br
-            | This page can be seen irrespective of whether the user is logged in.
-        
-        </template>
-        
-        <script>
-        </script>
-        
-        <style>
-        </style>
+    <template lang="pug">
+      section.container
+        br
+        br
+        h1.title Public Page
+        br
+        | This page can be seen irrespective of whether the user is logged in.    
+    </template>
+    
+    <script>
+    </script>
+    
+    <style>
+    </style>
 
-- pages/user/privatePage.vue
+- Add `pages/user/privatePage.vue`:
 
-        <template lang="pug">
-          section.container
-            br
-            br
-            h1.title Private Page
-            br
-            | This page should only be seen when the user is logged in.
-        
-        </template>
-        
-        <script>
-        </script>
-        
-        <style>
-        </style>
+    <template lang="pug">
+      section.container
+        br
+        br
+        h1.title Private Page
+        br
+        | This page should only be seen when the user is logged in.
+    
+    </template>
+    
+    <script>
+    </script>
+    
+    <style>
+    </style>
 
 You should now be able to navigate to these pages using the navbar at the top of the page.
 
+
 > Resize the screen and see how it adjusts. When the screen gets small enough
 > it replaces the menu options with a “burger”, for mobile devices. This functionality
-> is provided by a combination of Bulma and the toggleNavbar() method in PublicHeader.vue.
+> is provided by a combination of Bulma and the `toggleNavbar()` method in `PublicHeader.vue`.
 
 
 
@@ -390,43 +391,44 @@ You should now be able to navigate to these pages using the navbar at the top of
 
 - In nuxt.config.js:
 
-    const nodeExternals = require('webpack-node-externals')
-    const webpack = require('webpack')
 
-    module.exports = {
-      …  
-      build: {  
+      const nodeExternals = require('webpack-node-externals')  
+      const webpack = require('webpack')  
+    
+      module.exports = {  
         …  
-        extend…  
-
-        plugins: [
-          /*
-           *  These are the Webpack plugins (not to be mistaken for Nuxt plugins)
-           *  https://nuxtjs.org/faq/webpack-plugins/
-           */
-          // https://nuxtjs.org/faq/webpack-plugins/
-          // https://github.com/nuxt/nuxt.js/issues/843
-          new webpack.ProvidePlugin({
-            $: 'jquery',
-            jQuery: 'jquery',
-            'window.jQuery': 'jquery'
-          })
-        ],
-    },
-    …
-    plugins: [
-      /*
-       *  These are our Nuxt plugins, defined in the /plugins directory.
-       */
-      { src: '~plugins/vue-awesome.js', ssr: true },
-      { src: '~plugins/vue-authservice.js', ssr: false },
-      { src: '~plugins/vue-contentservice.js', ssr: false },
-      { src: '~/plugins/nuxt-drag-drop.js', ssr: true },
-      { src: '~/plugins/nuxt-froala.js', ssr: false },
-      { src: '~/plugins/nuxt-vue-split-panel.js', ssr: false },
-      { src: '~plugins/vue-hotkey.js', ssr: false },
-    ],
-    modules…
+        build: {  
+          …  
+          extend…  
+  
+          plugins: [
+            /*
+             *  These are the Webpack plugins (not to be mistaken for Nuxt plugins)
+             *  https://nuxtjs.org/faq/webpack-plugins/
+             */
+            // https://nuxtjs.org/faq/webpack-plugins/
+            // https://github.com/nuxt/nuxt.js/issues/843
+            new webpack.ProvidePlugin({
+              $: 'jquery',
+              jQuery: 'jquery',
+              'window.jQuery': 'jquery'
+            })
+          ],
+      },
+      …
+      plugins: [
+        /*
+         *  These are our Nuxt plugins, defined in the /plugins directory.
+         */
+        { src: '~plugins/vue-awesome.js', ssr: true },
+        { src: '~plugins/vue-authservice.js', ssr: false },
+        { src: '~plugins/vue-contentservice.js', ssr: false },
+        { src: '~/plugins/nuxt-drag-drop.js', ssr: true },
+        { src: '~/plugins/nuxt-froala.js', ssr: false },
+        { src: '~/plugins/nuxt-vue-split-panel.js', ssr: false },
+        { src: '~plugins/vue-hotkey.js', ssr: false },
+      ],
+      modules…
 
 
 > Note that there are two plugins sections. The section inside build
@@ -509,8 +511,8 @@ You should now be able to navigate to these pages using the navbar at the top of
 - Add the following to `nuxt.config.js`:
 
       module.exports = {
-         . . .
-         css: [..],
+         …
+         css: […],
         router: {
             middleware: 'only-if-logged-in'
          }
@@ -564,13 +566,13 @@ We should stop privatePage from being displayed in the user is not logged in.
 - In `plugins/vue-authservice.js` un-comment the faceboook line:
 
     hints: {
-      ..
+      …
       sitename: 'ToolTwist',
       login: {
         facebook: true,       <----- here
         // google: true,
         // github: true,
-        . . .
+        …
 
 
 ## Next Steps
