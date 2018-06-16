@@ -1,5 +1,3 @@
-New Project
-
 These steps were used to create the template directory in this repo.
 
 ## Before Starting
@@ -8,8 +6,8 @@ These steps were used to create the template directory in this repo.
 - Install Atom (editor)
 
 Notes for Atom:  
-Use ⌘-t to jump to a file quickly  
-Use shift-⌘-t-\ to show the currently open file in the tree on the left  
+- Use ⌘-t to jump to a file quickly.
+- Use shift-⌘-t-\ to show the currently open file in the tree on the left.
 
 
 ## Create a default Nuxt project
@@ -23,14 +21,17 @@ Open browser at localhost:3000
 
 > Notes:
 > - Look at pages/index.vue
->     - Make a change and see it appear on the browser
->     - Notice the 3 sections to the page: template =HTML script=Javascript style=CSS
+>     - Make a change and see it appear on the browser.
+>     - Notice the 3 sections to the page:
+>          template = HTML  (or PUG)
+>          script = Javascript  
+>          style = CSS (or SCSS)
 > - Look at components/AppLogo.vue
 >     - Contains sections, similar to index.vue, but missing script. Some parts are optional
 >     - Notice that index.vue:
 >         - imports AppLogo.vue
 >         - registers it as a component
->         - uses it in the HTML, as <app-logo></app-logo>
+>         - uses it in the HTML, as &lt;app-logo&gt;&lt;/app-logo&gt;
 
 
 
