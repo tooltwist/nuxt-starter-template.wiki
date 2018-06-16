@@ -334,7 +334,7 @@ Restart the server and see how it looks.
 The page should now have a header and footer.
 
 
-2.3 - Add a couple of pages
+#### Add a couple of pages
 
 - pages/publicPage.vue
 
@@ -374,134 +374,138 @@ The page should now have a header and footer.
 
 You should now be able to navigate to these pages using the navbar at the top of the page.
 
-Resize the screen and see how it adjusts. When the screen gets small enough it replaces the menu options with a “burger”, for mobile devices. This functionality is provided by a combination of Bulma and the toggleNavbar() method in PublicHeader.vue.
+> Resize the screen and see how it adjusts. When the screen gets small enough
+> it replaces the menu options with a “burger”, for mobile devices. This functionality
+> is provided by a combination of Bulma and the toggleNavbar() method in PublicHeader.vue.
 
 
 
-Part 3 - Install libraries
+## Install libraries
+
+    npm install axios debounce v-hotkey vue-drag-drop vue-froala-wysiwyg vue-split-panel vue-awesome --save
+    
+    npm install vue-authservice vue-contentservice --save
 
 
-3.1 - Install the libraries
+- In nuxt.config.js:
 
-npm install axios debounce v-hotkey vue-drag-drop vue-froala-wysiwyg vue-split-panel vue-awesome --save
+    const nodeExternals = require('webpack-node-externals')
+    const webpack = require('webpack')
 
-npm install vue-authservice vue-contentservice --save
+    module.exports = {
+      …  
+      build: {  
+        …  
+        extend…  
 
-
-3.2 - In nuxt.config.js:
-
-const nodeExternals = require('webpack-node-externals')
-const webpack = require('webpack')
-
-module.exports = {
-    …
-    build: {
-	…
-            extend…
-
-            plugins: [
-      /*
-       *  These are the Webpack plugins (not to be mistaken for Nuxt plugins)
-       *  https://nuxtjs.org/faq/webpack-plugins/
-       */
-      // https://nuxtjs.org/faq/webpack-plugins/
-      // https://github.com/nuxt/nuxt.js/issues/843
-      new webpack.ProvidePlugin({
-        $: 'jquery',
-        jQuery: 'jquery',
-        'window.jQuery': 'jquery'
-      })
-    ],
-
+        plugins: [
+          /*
+           *  These are the Webpack plugins (not to be mistaken for Nuxt plugins)
+           *  https://nuxtjs.org/faq/webpack-plugins/
+           */
+          // https://nuxtjs.org/faq/webpack-plugins/
+          // https://github.com/nuxt/nuxt.js/issues/843
+          new webpack.ProvidePlugin({
+            $: 'jquery',
+            jQuery: 'jquery',
+            'window.jQuery': 'jquery'
+          })
+        ],
     },
     …
     plugins: [
-    /*
-     *  These are our Nuxt plugins, defined in the /plugins directory.
-     */
-    { src: '~plugins/vue-awesome.js', ssr: true },
-    { src: '~plugins/vue-authservice.js', ssr: false },
-    { src: '~plugins/vue-contentservice.js', ssr: false },
-    { src: '~/plugins/nuxt-drag-drop.js', ssr: true },
-    { src: '~/plugins/nuxt-froala.js', ssr: false },
-    { src: '~/plugins/nuxt-vue-split-panel.js', ssr: false },
-    { src: '~plugins/vue-hotkey.js', ssr: false },
-],
-
-modules..
-
-
-Note that there are two plugins sections. The section inside build refers to webpack plugins, while the other refers to Nuxt plugins.
+      /*
+       *  These are our Nuxt plugins, defined in the /plugins directory.
+       */
+      { src: '~plugins/vue-awesome.js', ssr: true },
+      { src: '~plugins/vue-authservice.js', ssr: false },
+      { src: '~plugins/vue-contentservice.js', ssr: false },
+      { src: '~/plugins/nuxt-drag-drop.js', ssr: true },
+      { src: '~/plugins/nuxt-froala.js', ssr: false },
+      { src: '~/plugins/nuxt-vue-split-panel.js', ssr: false },
+      { src: '~plugins/vue-hotkey.js', ssr: false },
+    ],
+    modules…
 
 
-3.3 - Copy /plugins/*  from new-nuxt-project.zip into your project
-3.3 - Copy /lib  from new-nuxt-project.zip into your project
+> Note that there are two plugins sections. The section inside build
+> refers to webpack plugins, while the other refers to Nuxt plugins.
+
+
+- Copy `/plugins/*`  from **new-nuxt-project.zip** into your project  
+
+- Copy `/lib`  from **new-nuxt-project.zip** into your project  
 
 
 
-Part 4 - Using Tooltwist Components
+## Using Tooltwist Components
 
-4.1 - Create an an account at http://a3-b.authservice.io, add an application, and get an APIKey.
+- Copy `/protected-config/websiteConfig.js` from **new-nuxt-project.zip** into your project
 
-4.2 - Copy /protected-config/websiteConfig.js  from new-nuxt-project.zip into your project
-
-4.3 - Update websiteConfig.js with your new APIKey from (4.1).
+- If you already have a Tooltwist account, define a new application, get an APIKey, and update `websiteConfig.js` with your new APIKey.
 
 
-4.3 - Login page
+#### Login page
 
-- Create pages/login.vue
+- Create `pages/login.vue`
 
-        <template lang="pug">
-        .my-login-page
-          section
-            br
-            br
-            authservice-login(@userchange="onUserChange")
-        </template>
+    <template lang="pug">
+    .my-login-page
+      section
+        br
+        br
+        authservice-login(@userchange="onUserChange")
+    </template>
         
-        <script>
-        import PublicHeader from '@/components/PublicHeader.vue'
-        import PublicFooter from '@/components/PublicFooter.vue'
-        
-        export default {
-          name: 'a3-login-page',
-          components: {
-            PublicHeader,
-            PublicFooter
-          },
-          methods: {
-            onUserChange () {
-              if (this.$authservice.user) {
-                this.$router.push('/user/privatePage')
-              }
-            }
+    <script>
+    import PublicHeader from '@/components/PublicHeader.vue'
+    import PublicFooter from '@/components/PublicFooter.vue'
+    
+    export default {
+      name: 'a3-login-page',
+      components: {
+        PublicHeader,
+        PublicFooter
+      },
+      methods: {
+        onUserChange () {
+          if (this.$authservice.user) {
+            this.$router.push('/user/privatePage')
           }
         }
-        </script>
+      }
+    }
+    </script>
 
-Notice how the menu bar changes when the user logs in:
-- Restart the server, and log in with demo/demo.
-- The computed value ‘isLoggedIn’ changes from false to true, causing the label to switch from ‘Login’ to ‘Sign out’.
-- The computed value ‘userTitle’ gets displayed when the user is logged in.
-
-
-
-Part 5 - Redirect Middleware
-
-a) Some pages should be visible only when a user is logged in.
-b) Other pages should not be shown when a user is logged in.
-c) Using Nuxt middleware we can intercept the routing to a page, and forward instead to a different page if required.
-d) The Server Side Rendering cannot access browser cookies, so the middleware cannot determine if the user is logged in. Instead it needs to return to a page to the browser that will immediately redirect to the required page, causing the middleware to run again, this time on the browser.
-
-To provide this functionality, a Nuxt middleware named redirectIfServer is used.
+> Notice how the menu bar changes when the user logs in:
+> - Restart the server, and log in with demo/demo.
+> - The computed value ‘isLoggedIn’ changes from false to true, causing the label to switch from ‘Login’ to ‘Sign out’.
+> - The computed value ‘userTitle’ gets displayed when the user is logged in.
 
 
-- Copy /middleware/only-if-logged-in.js  from new-nuxt-project.zip into your project.
 
-- Copy /pages/authservice-redirect  from new-nuxt-project.zip into your project.
+## Redirect Middleware
 
-- Add the following to nuxt.config.js:
+> a) Some pages should be visible only when a user is logged in.
+>
+> b) Other pages should not be shown when a user is logged in.
+>
+> c) Using Nuxt middleware we can intercept the routing to a page, and
+> forward instead to a different page if required.
+>
+> d) The Server Side Rendering cannot access browser cookies, so the middleware
+> cannot determine if the user is logged in. Instead it needs to return to a page
+> to the browser that will immediately redirect to the required page, causing the
+> middleware to run again, this time on the browser.
+>
+> To provide this functionality, a Nuxt middleware named redirectIfServer is used.
+
+
+- Copy `/middleware/only-if-logged-in.js`  **from new-nuxt-project.zip** into your project.
+
+- Copy `/pages/authservice-redirect`  from **new-nuxt-project.zip** into your project.
+
+- Add the following to `nuxt.config.js`:
 
       module.exports = {
          . . .
@@ -511,52 +515,69 @@ To provide this functionality, a Nuxt middleware named redirectIfServer is used.
          }
        }
 
-Note that if you now try to go to privatePage without being logged in, you will be forwarded to the login page. Take a look at the output of npm run dev, and also the Javascript console of your browser and you will see debug messages explaining what the router is doing and why. If you ever wonder why some pages cannot be accessed, this is the first place to look.
+> Note that if you now try to go to privatePage without being logged in, you will
+> be forwarded to the login page. Take a look at the output of npm run dev, and
+> also the Javascript console of your browser and you will see debug messages
+> explaining what the router is doing and why.
+>
+> If you ever wonder why some pages cannot be accessed, this is the first place to look.
 
 
 We should stop privatePage from being displayed in the user is not logged in.
 
-- Add the following code in components/PublicHeader.vue:
+- Add the following code in `components/PublicHeader.vue`:
+
 
     #navbarExampleTransparentExample.navbar-menu(v-bind:class="{'is-active': isActive}")
-            .navbar-start
-              router-link.navbar-item(to="/publicPage") publicPage
-              router-link.navbar-item(to="/user/privatePage", v-show="isLoggedIn") privatePage
-            //- navbar-start
+      .navbar-start
+        router-link.navbar-item(to="/publicPage") publicPage
+        router-link.navbar-item(to="/user/privatePage", v-show="isLoggedIn") privatePage
+      //- navbar-start
 
 
-Part 6 - Bounce Page (only for social media login)
+## Bounce Page (required for social media login)
 
-When logging in with Facebook/Google/Github/Twitter/LinkedIn the browser redirects to their authentication server, to authservice, and finally back to an application page with the credentials provided as a URL parameter.  Our application (via vue-authservice) saves these credentials in a cookie and will stay logged in until the user logs out.
-
-This leaves a problem… after logging out, if the user returns to that page via the browser history or the back button, the URL parameters will log the user back in. To avoid this problem, we need to prevent the URL with the authentication parameters being saved in the browser history.
-
-We do this with a page called authservice-bounce. Authservice will jump to this page with the credentials, and this page will save the credentials as a cookie then immediately redirect to the actual ly required application page, without the URL parameters for the credentials.
+> When logging in with Facebook/Google/Github/Twitter/LinkedIn the browser
+> redirects to their authentication server, to authservice, and finally
+> back to an application page with the credentials provided as a URL
+> parameter.  > Our application (via vue-authservice) saves these credentials
+> in a cookie and will stay logged in until the user logs out.
+>
+> This leaves a problem… after logging out, if the user returns to that
+> page via the browser history or the back button, the URL parameters will
+> log the user back in. To avoid this problem, we need to prevent the URL
+> with the authentication parameters being saved in the browser history.
+>
+> We do this with a page called authservice-bounce. Authservice will jump
+> to this page with the credentials, and this page will save the credentials
+> as a cookie then immediately redirect to the actually required application
+> page, without the URL parameters for the credentials.
 
 
 - Create /pages/authservice-bounce.vue with the following:
 
-        <template>
-          <authservice-bounce-component/>
-        </template>
+    <template>
+      <authservice-bounce-component/>
+    </template>
 
-- In plugins/vue-authservice.js, Un-comment the faceboook line:
+- In `plugins/vue-authservice.js` un-comment the faceboook line:
 
-      hints: {
-        ..
-        sitename: 'ToolTwist',
-        login: {
-          facebook: true,
-          // google: true,
-          // github: true,
-          . . .
+    hints: {
+      ..
+      sitename: 'ToolTwist',
+      login: {
+        facebook: true,       <----- here
+        // google: true,
+        // github: true,
+        . . .
 
 
-Next Steps
+## Next Steps
 
 You now have a demonstration application running, however it’s running against the demonstration user database. To create your own application:
 
 1. Go to tooltwist.com and register, click on the link in the verification email, create a new application, and allocate an APIKey.  Replace the default ApiKey in /protected-config/websiteConfig.js and restart your server. 
+
 2. Create a Mailchimp/Mandrill account, and install the registration and forgot-password templates from new-nuxt-project.zip. You will also need to verify that you own the domain used to send emails to users.
 
 3. If you wish to allow users to log in with a social media account, you will need to register the application with Facebook/Github/etc and enter the details into A3. The help links on the config pages explains how to configure Facebook, etc.   
