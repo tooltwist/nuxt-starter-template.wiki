@@ -414,21 +414,21 @@ You should now be able to navigate to these pages using the navbar at the top of
               'window.jQuery': 'jquery'
             })
           ],
-      },
-      …
-      plugins: [
-        /*
-         *  These are our Nuxt plugins, defined in the /plugins directory.
-         */
-        { src: '~plugins/vue-awesome.js', ssr: true },
-        { src: '~plugins/vue-authservice.js', ssr: false },
-        { src: '~plugins/vue-contentservice.js', ssr: false },
-        { src: '~/plugins/nuxt-drag-drop.js', ssr: true },
-        { src: '~/plugins/nuxt-froala.js', ssr: false },
-        { src: '~/plugins/nuxt-vue-split-panel.js', ssr: false },
-        { src: '~plugins/vue-hotkey.js', ssr: false },
-      ],
-      modules…
+        },
+        …
+        plugins: [
+          /*
+           *  These are our Nuxt plugins, defined in the /plugins directory.
+           */
+          { src: '~plugins/vue-awesome.js', ssr: true },
+          { src: '~plugins/vue-authservice.js', ssr: false },
+          { src: '~plugins/vue-contentservice.js', ssr: false },
+          { src: '~/plugins/nuxt-drag-drop.js', ssr: true },
+          { src: '~/plugins/nuxt-froala.js', ssr: false },
+          { src: '~/plugins/nuxt-vue-split-panel.js', ssr: false },
+          { src: '~plugins/vue-hotkey.js', ssr: false },
+        ],
+        modules…
 
 
 > Note that there are two plugins sections. The section inside build
@@ -452,33 +452,33 @@ You should now be able to navigate to these pages using the navbar at the top of
 
 - Create `pages/login.vue`
 
-    <template lang="pug">
-    .my-login-page
-      section
-        br
-        br
-        authservice-login(@userchange="onUserChange")
-    </template>
-        
-    <script>
-    import PublicHeader from '@/components/PublicHeader.vue'
-    import PublicFooter from '@/components/PublicFooter.vue'
-    
-    export default {
-      name: 'a3-login-page',
-      components: {
-        PublicHeader,
-        PublicFooter
-      },
-      methods: {
-        onUserChange () {
-          if (this.$authservice.user) {
-            this.$router.push('/user/privatePage')
+      <template lang="pug">
+      .my-login-page
+        section
+          br
+          br
+          authservice-login(@userchange="onUserChange")
+      </template>
+          
+      <script>
+      import PublicHeader from '@/components/PublicHeader.vue'
+      import PublicFooter from '@/components/PublicFooter.vue'
+      
+      export default {
+        name: 'a3-login-page',
+        components: {
+          PublicHeader,
+          PublicFooter
+        },
+        methods: {
+          onUserChange () {
+            if (this.$authservice.user) {
+              this.$router.push('/user/privatePage')
+            }
           }
         }
       }
-    }
-    </script>
+      </script>
 
 > Notice how the menu bar changes when the user logs in:
 > - Restart the server, and log in with demo/demo.
@@ -531,48 +531,48 @@ We should stop privatePage from being displayed in the user is not logged in.
 - Add the following code in `components/PublicHeader.vue`:
 
 
-    #navbarExampleTransparentExample.navbar-menu(v-bind:class="{'is-active': isActive}")
-      .navbar-start
-        router-link.navbar-item(to="/publicPage") publicPage
-        router-link.navbar-item(to="/user/privatePage", v-show="isLoggedIn") privatePage
-      //- navbar-start
+      #navbarExampleTransparentExample.navbar-menu(v-bind:class="{'is-active': isActive}")
+        .navbar-start
+          router-link.navbar-item(to="/publicPage") publicPage
+          router-link.navbar-item(to="/user/privatePage", v-show="isLoggedIn") privatePage
+        //- navbar-start
 
 
 ## Bounce Page (required for social media login)
 
-> When logging in with Facebook/Google/Github/Twitter/LinkedIn the browser
-> redirects to their authentication server, to authservice, and finally
-> back to an application page with the credentials provided as a URL
-> parameter.  > Our application (via vue-authservice) saves these credentials
-> in a cookie and will stay logged in until the user logs out.
->
-> This leaves a problem… after logging out, if the user returns to that
-> page via the browser history or the back button, the URL parameters will
-> log the user back in. To avoid this problem, we need to prevent the URL
-> with the authentication parameters being saved in the browser history.
->
-> We do this with a page called authservice-bounce. Authservice will jump
-> to this page with the credentials, and this page will save the credentials
-> as a cookie then immediately redirect to the actually required application
-> page, without the URL parameters for the credentials.
+When logging in with Facebook/Google/Github/Twitter/LinkedIn the browser
+redirects to their authentication server, to authservice, and finally
+back to an application page with the credentials provided as a URL
+parameter.  > Our application (via vue-authservice) saves these credentials
+in a cookie and will stay logged in until the user logs out.  
+
+This leaves a problem… after logging out, if the user returns to that
+page via the browser history or the back button, the URL parameters will
+log the user back in. To avoid this problem, we need to prevent the URL
+with the authentication parameters being saved in the browser history.  
+
+We do this with a page called authservice-bounce. Authservice will jump
+to this page with the credentials, and this page will save the credentials
+as a cookie then immediately redirect to the actually required application
+page, without the URL parameters for the credentials.
 
 
-- Create /pages/authservice-bounce.vue with the following:
+- Create `/pages/authservice-bounce.vue` with the following:
 
-    <template>
-      <authservice-bounce-component/>
-    </template>
+      <template>
+        <authservice-bounce-component/>
+      </template>
 
 - In `plugins/vue-authservice.js` un-comment the faceboook line:
 
-    hints: {
-      …
-      sitename: 'ToolTwist',
-      login: {
-        facebook: true,       <----- here
-        // google: true,
-        // github: true,
+      hints: {
         …
+        sitename: 'ToolTwist',
+        login: {
+          facebook: true,       <----- here
+          // google: true,
+          // github: true,
+          …
 
 
 ## Next Steps
