@@ -1,7 +1,8 @@
 New Project
 
+These steps were used to create the template directory in this repo.
 
-Before Starting
+## Before Starting
 
 - Install nodeJS/npm
 - Install Atom (editor)
@@ -13,12 +14,12 @@ Use shift-⌘-t-\ to show the currently open file in the tree on the left
 
 ## Create a default Nuxt project
 
-    vue init nuxt/starter j1
-    cd j1
-    npm install
-    npm run dev
+    $ vue init nuxt/starter j1
+    $ cd j1
+    $ npm install
+    $ npm run dev
 
-open browser at localhost:3000
+Open browser at localhost:3000
 
 > Notes:
 > - Look at pages/index.vue
@@ -60,7 +61,7 @@ Check the page still works.
 >    h1.title#heading Hello > is equivalent to `<h1 class=“title” id=“heading”>Hello</h1>`
 > - Everything is assumed a tag unless prfixed with ‘|’
 
-Details about ‘pug’ (previously called ‘jade’) at ….
+Details about ‘pug’ (previously called ‘jade’) at [https://pugjs.org](https://pugjs.org/api/getting-started.html).
 
 
 
@@ -76,18 +77,19 @@ In `nuxt.config.js` add:
     buefy: { defaultIconPack: 'fas' }
 
 
-> Bulma = CSS library, like a newer Bootstrap. Makes making responsive pages easy.
+> Bulma = CSS library, like Bootstrap but newer and simpler.
+> It makes creating responsive pages easy.
 > See https://bulma.io/documentation
 
 
-Modify pages/index.vue:
+Modify `pages/index.vue`:
 
 - Remove the styles (we’ll use Bulma instead):
 
-    <style>
-    </style>
+      <style>
+      </style>
 
-- Delete the .links section and it’s two buttons.
+- Delete the `.links` section and it’s two buttons.
 
 - Do alignment using Bulma classes. Modify the template to match this
 
@@ -119,7 +121,7 @@ Restart the server and see how this looks in the browser.
 
 > Buefy = Reusable components for VueJS, using Bulma
 > https://buefy.github.io/#/documentation/start
-
+> 
 > Bulma only provides CSS. Buefy provides components that extends Bulma’s CSS and may also contain Javascript code. 
 
 
@@ -137,7 +139,9 @@ Add the following below the box code from above (with the same indent):
               | Nulla accumsan, metus ultrices eleifend gravida, nulla nunceu lectus.
               | Ut vulputate semper dui. Fusce erat odio, sollicitudin vel.
 
-Note that the button defined here is NOT the same as the default buttons that came with the generated project. The button—green and button—grey came from layouts/default.vue, whereas classes button and is-primary come from Bulma.
+> Note that the button defined here is NOT the same as the default buttons that came
+> with the generated project. The button—green and button—grey came from
+> `layouts/default.vue`, whereas classes button and is-primary come from Bulma.
 
 
 
@@ -280,12 +284,10 @@ Restart the server and see how it looks.
         }
 
 
-2.X - Update layouts/default.vue:
+#### Update `layouts/default.vue`:
 
-- remove .button—green and .button-grey and also their hover classes
-
-- import the header and footer
-
+- remove `.button—green` and `.button-grey` and also their hover classes.
+- import the header and footer.
 - use header and footer on the page
 - use the .above-my-footer and .my-footer classes to position the footer
 
