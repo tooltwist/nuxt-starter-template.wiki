@@ -578,31 +578,31 @@ page, without the URL parameters for the credentials.
 
 - Add a page `pages/user/account`:
 
-    <template lang="pug">
-    .a3-account-page
-      .a3-above-the-footer
-        a3-header
-        section.my-header
+      <template lang="pug">
+      .a3-account-page
+        .a3-above-the-footer
+          a3-header
+          section.my-header
+            .container
+              br
+              .my-heading
+                | My Profile
+      
+          br
+          br
           .container
-            br
-            .my-heading
-              | My Profile
-    
-        br
-        br
-        .container
-          authservice-user-details(:tenant="$authservice.user.tenant" :user-id="$authservice.user.id" change-password)
-    
-      a3-footer.a3-the-footer
-    </template>
+            authservice-user-details(:tenant="$authservice.user.tenant" :user-id="$authservice.user.id" change-password)
+      
+        a3-footer.a3-the-footer
+      </template>
 
 
 
 - Add this page to `/components/PublicHeader`:
 
-    router-link.navbar-item(to="/publicPage") publicPage
-    router-link.navbar-item(to="/user/privatePage", v-show="isLoggedIn") privatePage
-    router-link.navbar-item(to="/user/account", v-show="isLoggedIn") Account          <---- here
+      router-link.navbar-item(to="/publicPage") publicPage
+      router-link.navbar-item(to="/user/privatePage", v-show="isLoggedIn") privatePage
+      router-link.navbar-item(to="/user/account", v-show="isLoggedIn") Account          <---- here
 
 
 
