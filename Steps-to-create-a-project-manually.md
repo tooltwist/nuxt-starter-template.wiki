@@ -598,11 +598,9 @@ page, without the URL parameters for the credentials.
 
 
 
-- Add this page to `/components/PublicHeader`:
+- Add a link to this new page to `/components/PublicHeader`:
 
-      router-link.navbar-item(to="/publicPage") publicPage
-      router-link.navbar-item(to="/user/privatePage", v-show="isLoggedIn") privatePage
-      router-link.navbar-item(to="/user/account", v-show="isLoggedIn") Account          <---- here
+      router-link.navbar-item(to="/user/account", v-show="isLoggedIn") Account
 
 
 
