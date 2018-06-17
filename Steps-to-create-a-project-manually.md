@@ -591,7 +591,7 @@ page, without the URL parameters for the credentials.
           br
           br
           .container
-            authservice-user-details(:tenant="$authservice.user.tenant" :user-id="$authservice.user.id" change-password)
+            authservice-user-details(:tenant="$authservice.user.tenant", :user-id="$authservice.user.id", change-password)
       
         a3-footer.a3-the-footer
       </template>
